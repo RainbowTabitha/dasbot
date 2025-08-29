@@ -2,9 +2,9 @@ import discord
 from discord.ext import commands, tasks
 import asyncio
 
-MEMBER_COUNT_CHANNEL_ID = 1361718381069205752
-BOT_COUNT_CHANNEL_ID = 1361717535938052176 
-BOOSTS_COUNT_CHANNEL_ID = 1361718731495178431
+MEMBER_COUNT_CHANNEL_ID = 1411128500835975258
+BOT_COUNT_CHANNEL_ID = 1411128514756874341 
+BOOSTS_COUNT_CHANNEL_ID = 1411128650056597504
 
 class StatsChannels(commands.Cog):
     def __init__(self, bot):
@@ -12,7 +12,7 @@ class StatsChannels(commands.Cog):
         self.update_stats.start()  # Start the birthday check task
 
     @commands.slash_command()
-    @commands.has_role("STAFF")
+    @commands.has_role("mod")
     async def force_reload_stats(self, ctx):
         """Force reload all stats channels immediately"""
         await ctx.defer()
@@ -22,7 +22,7 @@ class StatsChannels(commands.Cog):
     @tasks.loop(minutes=5)  # Update every 5 minutes
     async def update_stats(self):
         # Get the guild (server) - adjust the guild ID if needed
-        guild = self.bot.get_guild(1349813029809688616)  # Replace with your guild ID
+        guild = self.bot.get_guild(1375253461054132307)  # Replace with your guild ID
         if not guild:
             return
 

@@ -18,7 +18,7 @@ class Moderation(commands.Cog):
         self.bot = bot
 
     @commands.slash_command(pass_context=True)
-    @commands.has_role("STAFF")
+    @commands.has_role("mod")
     async def ban(self, ctx, user: discord.Member, message):
         author = ctx.author
         reason = message
@@ -59,7 +59,7 @@ class Moderation(commands.Cog):
         await ctx.guild.ban(user, reason=reason)
     
     @commands.slash_command(pass_context=True)
-    @commands.has_role("STAFF")
+    @commands.has_role("mod")
     async def kick(self, ctx, user: discord.Member, message):
         author = ctx.author
         reason = message
@@ -100,7 +100,7 @@ class Moderation(commands.Cog):
         await ctx.guild.kick(user, reason=reason)
 
     @commands.slash_command()
-    @commands.has_role("STAFF")
+    @commands.has_role("mod")
     async def lock(self, ctx):
         """Locks the current channel to prevent messages."""
         channel = ctx.channel
@@ -114,7 +114,7 @@ class Moderation(commands.Cog):
         await ctx.respond(embed=embed)
 
     @commands.slash_command()
-    @commands.has_role("STAFF")
+    @commands.has_role("mod")
     async def unlock(self, ctx):
         """Unlocks the current channel to allow messages."""
         channel = ctx.channel

@@ -13,11 +13,8 @@ from cogs.moderation import Moderation
 from cogs.leveling import Leveling
 from cogs.activity import Activity
 from cogs.birthday import Birthday
-from cogs.reference_sheets import ReferenceImages
 from cogs.music import Music
 from cogs.stats_channels import StatsChannels
-from cogs.tickets import Tickets
-from cogs.crowd_control import CrowdControl
 
 from discord.ext import tasks
 from discord.ext import commands
@@ -36,7 +33,7 @@ async def on_ready():
 
   print("                                                                ")
   print("################################################################") 
-  print(f"Floof Bot                                                      ")
+  print(f"Das Bot                                                      ")
   print("################################################################") 
   print("Running as: " + bot.user.name + "#" + bot.user.discriminator)
   print(f'With Client ID: {bot.user.id}')
@@ -52,12 +49,9 @@ bot.add_cog(Moderation(bot))
 bot.add_cog(Leveling(bot))
 bot.add_cog(Activity(bot))
 bot.add_cog(Birthday(bot))
-bot.add_cog(ReferenceImages(bot))
 bot.add_cog(Music(bot))
 bot.add_cog(StatsChannels(bot))
-bot.add_cog(Tickets(bot))
-bot.add_cog(CrowdControl(bot)) 
 
 #Run Bot
-TOKEN = os.environ.get("FLOOF_TOKEN")
+TOKEN = os.environ.get("DAS_TOKEN")
 bot.run(TOKEN)

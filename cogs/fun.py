@@ -29,12 +29,6 @@ class Fun(commands.Cog):
                 await ctx.respond(random.randint(min, max))
         if count > 20:
             await ctx.respond('Invalid number of rolls')
-
-    #Dadjoke Command
-    @commands.slash_command(aliases=["dadjoke"])
-    async def dadjoke(self, ctx):
-        """Sends a dadjoke."""
-        await ctx.respond(Dadjoke().joke)
     
     #Coin Flip Command
     @commands.slash_command(aliases=["flip"])
