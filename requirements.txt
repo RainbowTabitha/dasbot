@@ -6,3 +6,4 @@ aiohttp
 Pillow
 pytz
 yt-dlp
+nintendoclients

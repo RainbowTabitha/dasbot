@@ -15,6 +15,8 @@ from cogs.activity import Activity
 from cogs.birthday import Birthday
 from cogs.music import Music
 from cogs.stats_channels import StatsChannels
+from cogs.join_logs import JoinLogs
+from cogs.switch_friend_codes import SwitchFriendCodes
 
 from discord.ext import tasks
 from discord.ext import commands
@@ -51,6 +53,8 @@ bot.add_cog(Activity(bot))
 bot.add_cog(Birthday(bot))
 bot.add_cog(Music(bot))
 bot.add_cog(StatsChannels(bot))
+bot.add_cog(JoinLogs(bot))
+bot.add_cog(SwitchFriendCodes(bot))
 
 #Run Bot
 TOKEN = os.environ.get("DAS_TOKEN")
